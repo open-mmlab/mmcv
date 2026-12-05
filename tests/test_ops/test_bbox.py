@@ -92,3 +92,24 @@ class TestBBox:
     ])
     def test_bbox_overlaps_half(self, device):
         self._test_bbox_overlaps(device, dtype=torch.half)
+
+    @pytest.mark.skipif(not IS_CUDA_AVAILABLE, reason='requires CUDA support')
+    @pytest.mark.parametrize('aligned', [False, True])
+    def test_bbox_overlaps_double(self, aligned):
+        from mmcv.ops import bbox_overlaps
+
+        bboxes1 = torch.tensor([[1e10, 1e10, 1e10 + 4, 1e10 + 4],
+                                [1e10 + 10, 1e10 + 10, 1e10 + 14, 1e10 + 14]],
+                               dtype=torch.double,
+                               device='cuda')
+        bboxes2 = torch.tensor([[1e10 + 2, 1e10 + 2, 1e10 + 6, 1e10 + 6],
+                                [1e10 + 12, 1e10 + 12, 1e10 + 16, 1e10 + 16]],
+                               dtype=torch.double,
+                               device='cuda')
+
+        out = bbox_overlaps(bboxes1, bboxes2, aligned=aligned)
+        expected = torch.tensor(
+            [1 / 7, 1 / 7] if aligned else [[1 / 7, 0], [0, 1 / 7]],
+            dtype=torch.double,
+            device='cuda')
+        assert torch.allclose(out, expected, rtol=1e-12, atol=1e-12)

@@ -50,14 +50,14 @@ __global__ void bbox_overlaps_cuda_kernel(const T* bbox1, const T* bbox2,
       load_bbox<T>(bbox2, base2, b2_x1, b2_y1, b2_x2, b2_y2);
       const T b2_area = (b2_x2 - b2_x1 + offset) * (b2_y2 - b2_y1 + offset);
 
-      const T left = fmaxf(b1_x1, b2_x1), right = fminf(b1_x2, b2_x2);
-      const T top = fmaxf(b1_y1, b2_y1), bottom = fminf(b1_y2, b2_y2);
-      const T width = fmaxf(right - left + offset, 0.f);
-      const T height = fmaxf(bottom - top + offset, 0.f);
+      const T left = max(b1_x1, b2_x1), right = min(b1_x2, b2_x2);
+      const T top = max(b1_y1, b2_y1), bottom = min(b1_y2, b2_y2);
+      const T width = max(right - left + offset, T(0));
+      const T height = max(bottom - top + offset, T(0));
       const T interS = width * height;
 
       const T baseS =
-          fmaxf(mode == 0 ? b1_area + b2_area - interS : b1_area, T(offset));
+          max(mode == 0 ? b1_area + b2_area - interS : b1_area, T(offset));
       ious[index] = interS / baseS;
     }
   } else {
@@ -75,14 +75,14 @@ __global__ void bbox_overlaps_cuda_kernel(const T* bbox1, const T* bbox2,
       load_bbox<T>(bbox2, base2, b2_x1, b2_y1, b2_x2, b2_y2);
       const T b2_area = (b2_x2 - b2_x1 + offset) * (b2_y2 - b2_y1 + offset);
 
-      const T left = fmaxf(b1_x1, b2_x1), right = fminf(b1_x2, b2_x2);
-      const T top = fmaxf(b1_y1, b2_y1), bottom = fminf(b1_y2, b2_y2);
-      const T width = fmaxf(right - left + offset, 0.f);
-      const T height = fmaxf(bottom - top + offset, 0.f);
+      const T left = max(b1_x1, b2_x1), right = min(b1_x2, b2_x2);
+      const T top = max(b1_y1, b2_y1), bottom = min(b1_y2, b2_y2);
+      const T width = max(right - left + offset, T(0));
+      const T height = max(bottom - top + offset, T(0));
       const T interS = width * height;
 
       const T baseS =
-          fmaxf(mode == 0 ? b1_area + b2_area - interS : b1_area, T(offset));
+          max(mode == 0 ? b1_area + b2_area - interS : b1_area, T(offset));
       ious[index] = interS / baseS;
     }
   }
