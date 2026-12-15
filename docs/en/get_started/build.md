@@ -134,9 +134,9 @@ You should know how to set up environment variables, especially `Path`, on Windo
 
 ##### Common steps
 
-1. Launch Anaconda prompt from Windows Start menu
+1. Launch a PowerShell prompt from the Windows Start menu (for example, the "Anaconda Powershell Prompt", which already has conda on `PATH`).
 
-   Do not use raw `cmd.exe` s instruction is based on PowerShell syntax.
+   The commands in this guide use PowerShell syntax. Any PowerShell prompt works here, not only the Anaconda one. Do not use the raw `cmd.exe` prompt: these commands will fail there.
 
 2. Create a new conda environment
 
