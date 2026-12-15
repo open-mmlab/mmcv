@@ -144,9 +144,9 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 
 ##### 通用步骤
 
-1. 从 Windows 菜单启动 Anaconda 命令行
+1. 从 Windows 菜单启动 PowerShell 命令行（例如 "Anaconda Powershell Prompt"，它已配置好 conda 的 `PATH`，使用起来更方便）。
 
-   如 Miniconda 安装程序建议，不要使用原始的 `cmd.exe` 或是 `powershell.exe`。命令行有两个版本，一个基于 PowerShell，一个基于传统的 `cmd.exe`。请注意以下说明都是使用的基于 PowerShell
+   下文命令使用 PowerShell 语法，任何 PowerShell 终端都可以执行，并非只能使用 Anaconda 命令行；不要在原始的 `cmd.exe` 中执行，这些命令在 `cmd.exe` 下会失败。
 
 2. 创建一个新的 Conda 环境
 
